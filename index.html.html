@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Dünya Kupası Yıldızları</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between">
+
+    <header class="relative bg-cover bg-center py-20 text-center border-b border-slate-800" style="background-image: linear-gradient(to bottom, rgba(2, 6, 23, 0.8), rgba(2, 6, 23, 0.95)), url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1500&q=80');">
+        <div class="container mx-auto px-4">
+            <span class="bg-amber-500 text-slate-950 font-bold px-4 py-1.5 rounded-full text-xs uppercase tracking-widest shadow-lg shadow-amber-500/20">FIFA 2026</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mt-4 tracking-tight bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-500 bg-clip-text text-transparent">
+                2026 Dünya Kupası Yıldızları
+            </h1>
+            <p class="text-slate-400 mt-4 max-w-2xl mx-auto text-sm md:text-base">
+                2026 Dünya Kupası'nda sahne alacak, futbol dünyasına yön veren en seçkin oyuncular ve kalelerin geçilmez duvarları olan file bekçileri tek bir adreste.
+            </p>
+            
+            <div class="flex justify-center gap-4 mt-10">
+                <button onclick="filterCategory('all')" id="btn-all" class="filter-btn active bg-amber-500 text-slate-950 hover:bg-amber-400 px-6 py-2.5 rounded-xl font-semibold transition-all duration-300 shadow-lg shadow-amber-500/10">
+                    <i class="fa-solid fa-users mr-2"></i>Herkesi Gör
+                </button>
+                <button onclick="filterCategory('player')" id="btn-player" class="filter-btn bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 px-6 py-2.5 rounded-xl font-semibold transition-all duration-300">
+                    <i class="fa-solid fa-soccer-ball mr-2"></i>Oyuncular
+                </button>
+                <button onclick="filterCategory('goalkeeper')" id="btn-goalkeeper" class="filter-btn bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 px-6 py-2.5 rounded-xl font-semibold transition-all duration-300">
+                    <i class="fa-solid fa-hands-holding-child mr-2"></i>Kaleciler
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 flex-grow">
+        <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="card player bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-amber-500 uppercase tracking-widest"><i class="fa-solid fa-crown mr-1"></i> Efsane</span>
+                        <span class="bg-sky-500/10 text-sky-400 text-xs px-2.5 py-1 rounded-full font-medium">Arjantin</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Lionel Messi</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Inter Miami | Mevki: Oyun Kurucu / Forvet</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Futbol tarihinin en iyisi olarak kabul edilen Messi, 2026 Dünya Kupası'nda Arjantin'in lideri ve beyni olarak son bir destan yazmak için sahada. İnanılmaz vizyonu, pas kalitesi ve dripling yeteneğiyle ilerleyen yaşına rağmen hâlâ turnuvanın en tehlikeli oyuncularından biri.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-star text-amber-500 mr-1"></i> Kaptan</span>
+                    <span>No: 10</span>
+                </div>
+            </div>
+
+            <div class="card player bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-amber-500 uppercase tracking-widest"><i class="fa-solid fa-bolt mr-1"></i> Süper Hız</span>
+                        <span class="bg-blue-500/10 text-blue-400 text-xs px-2.5 py-1 rounded-full font-medium">Fransa</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Kylian Mbappé</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Real Madrid | Mevki: Sol Kanat / Forvet</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Durdurulamaz patlayıcı hızı, öldürücü bitiriciliği ve bire birdeki üstünlüğüyle Fransa'nın en büyük silahı. Real Madrid'de geçirdiği harika sezonların ardından 2026 Dünya Kupası'nda ülkesini yeniden zirveye taşımak ve adını altın harflerle yazdırmak istiyor.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-fire text-orange-500 mr-1"></i> Golcü</span>
+                    <span>No: 10</span>
+                </div>
+            </div>
+
+            <div class="card player bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-amber-500 uppercase tracking-widest"><i class="fa-solid fa-medal mr-1"></i> Rekortmen</span>
+                        <span class="bg-red-500/10 text-red-400 text-xs px-2.5 py-1 rounded-full font-medium">Portekiz</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Cristiano Ronaldo</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Al-Nassr | Mevki: Santrafor</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Futbol dünyasının gördüğü en profesyonel atletlerden biri olan Ronaldo, inanılmaz çalışma disipliniyle 2026'da da Portekiz hücum hattının en önemli figürü. Ceza sahasındaki etkinliği ve kafa vuruşlarıyla her an skoru değiştirebilecek bir tecrübe abidesi.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-clock mr-1"></i> Tecrübe</span>
+                    <span>No: 7</span>
+                </div>
+            </div>
+
+            <div class="card player bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-amber-500 uppercase tracking-widest"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Sihirbaz</span>
+                        <span class="bg-yellow-500/10 text-yellow-400 text-xs px-2.5 py-1 rounded-full font-medium">Brezilya</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Neymar Jr.</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Al-Hilal | Mevki: Sol Kanat / Ofansif Orta Saha</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Brezilya jenerasyonunun en yetenekli ismi. Yaşadığı ağır sakatlıkların ardından küllerinden doğan Neymar, sambacılarla nihai hedefine ulaşmak istiyor. Sahadaki yaratıcılığı, estetik çalımları ve frikik golleriyle turnuvanın en heyecan verici izlencelerinden birini sunuyor.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-music mr-1"></i> Joga Bonito</span>
+                    <span>No: 10</span>
+                </div>
+            </div>
+
+            <div class="card goalkeeper bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-teal-500 uppercase tracking-widest"><i class="fa-solid fa-shield-cat mr-1"></i> Efsane Bekçi</span>
+                        <span class="bg-emerald-500/10 text-emerald-400 text-xs px-2.5 py-1 rounded-full font-medium">Yeşil Burun Adaları</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Vozinha</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: AS Trencin | Mevki: Kaleci</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Yeşil Burun Adaları'nın (Cape Verde) yıllardır kalesini koruyan, milli takımın ruhu ve kaptanı olan Vozinha, inanılmaz tecrübesi ve liderlik özellikleriyle öne çıkıyor. Afrika Kupası'ndaki kahramanlıklarının ardından 2026 elemelerinde de takımının en önemli güvencesi oldu.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-users-gear mr-1"></i> Lider</span>
+                    <span>No: 1</span>
+                </div>
+            </div>
+
+            <div class="card goalkeeper bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-teal-500 uppercase tracking-widest"><i class="fa-solid fa-arrows-spin mr-1"></i> Pasör Kaleci</span>
+                        <span class="bg-yellow-500/10 text-yellow-400 text-xs px-2.5 py-1 rounded-full font-medium">Brezilya</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Ederson Moraes</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Manchester City | Mevki: Kaleci</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Modern futbolda kalecilik kavramını yeniden tanımlayan isimlerden biri. Manchester City'deki olağanüstü ayak tekniğini ve 60-70 metrelik milimetrik pas vizyonunu Brezilya milli takımına da taşıyor. Baskı altında dahi kaybetmediği soğukkanlılığı en büyük artısı.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-bullseye mr-1"></i> Ayak Tekniği</span>
+                    <span>No: 23</span>
+                </div>
+            </div>
+
+            <div class="card goalkeeper bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-teal-500 uppercase tracking-widest"><i class="fa-solid fa-arrows-to-eye mr-1"></i> Dev Refleks</span>
+                        <span class="bg-yellow-500/10 text-yellow-400 text-xs px-2.5 py-1 rounded-full font-medium">Brezilya</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Alisson Becker</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Liverpool | Mevki: Kaleci</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Dünyanın en iyi pozisyon alan kalecilerinden biri. Liverpool ve Brezilya formasıyla yıllardır zirvede yer alıyor. Bire bir pozisyonlardaki ezici üstünlüğü, yan toplara hakimiyeti ve defansı harika yönlendirmesiyle tam bir savunma sigortası.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-lock mr-1"></i> Güvenli Duvar</span>
+                    <span>No: 1</span>
+                </div>
+            </div>
+
+            <div class="card goalkeeper bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-teal-500 uppercase tracking-widest"><i class="fa-solid fa-skull mr-1"></i> Penaltı Canavarı</span>
+                        <span class="bg-sky-500/10 text-sky-400 text-xs px-2.5 py-1 rounded-full font-medium">Arjantin</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Emiliano Martínez</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Aston Villa | Mevki: Kaleci</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Arjantin'in Dünya Kupası zaferindeki kilit adam. "Dibu" lakaplı kaleci, özellikle kritik maçlardaki son saniye kurtarışları ve penaltı atışlarında rakipleri üzerinde kurduğu psikolojik baskıyla tanınıyor. Aston Villa'da ve milli takımda hırsıyla tam bir lider.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-heart-pulse mr-1"></i> Karakter</span>
+                    <span>No: 23</span>
+                </div>
+            </div>
+
+            <div class="card player bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-amber-500 uppercase tracking-widest"><i class="fa-solid fa-bullseye mr-1"></i> Boğa</span>
+                        <span class="bg-sky-500/10 text-sky-400 text-xs px-2.5 py-1 rounded-full font-medium">Arjantin</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Lautaro Martínez</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Inter | Mevki: Santrafor</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Inter'in gol makinesi ve kaptanı Lautaro, Arjantin milli takımının da hücum merkezinde yer alıyor. Pres gücü, yırtıcılığı ve ceza sahası içindeki harika konumlanma yeteneğiyle tam bir modern 9 numara. Messi ile olan saha içi uyumu takımı adına en büyük şans.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-shield-halved mr-1"></i> Pres Gücü</span>
+                    <span>No: 22</span>
+                </div>
+            </div>
+
+            <div class="card goalkeeper bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-teal-500 uppercase tracking-widest"><i class="fa-solid fa-shield mr-1"></i> Geleceğin Yıldızı</span>
+                        <span class="bg-red-500/10 text-red-400 text-xs px-2.5 py-1 rounded-full font-medium">Portekiz</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Diogo Costa</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Porto | Mevki: Kaleci</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Portekiz futbolunun yetiştirdiği en yetenekli modern kalecilerden biri. Porto formasıyla Şampiyonlar Ligi'nde üst üste kurtardığı penaltılarla rekorlar kıran Diogo, milli takım kalesinde de çok genç yaşta devleşti. Çizgi refleksleri ve oyunu başlatma becerisi üst seviyede.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-thumbs-up mr-1"></i> Refleks</span>
+                    <span>No: 22</span>
+                </div>
+            </div>
+
+            <div class="card player bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-amber-500 uppercase tracking-widest"><i class="fa-solid fa-gem mr-1"></i> Altın Çocuk</span>
+                        <span class="bg-red-500/10 text-red-400 text-xs px-2.5 py-1 rounded-full font-medium">İspanya</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Lamine Yamal</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Barcelona | Mevki: Sağ Kanat</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Çok genç yaşta dünya futbolunu sallayan Barcelona'nın harika çocuğu, İspanya'nın hücumdaki yaratıcı aklı. Olağanüstü çalım yeteneği, oyun zekası ve sol ayağıyla yaptığı etkili vuruşlar onu şimdiden 2026 Dünya Kupası'nın en büyük yıldız adaylarından biri yapıyor.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-baby mr-1"></i> Genç Yetenek</span>
+                    <span>No: 19</span>
+                </div>
+            </div>
+
+            <div class="card player bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-amber-500 uppercase tracking-widest"><i class="fa-solid fa-star mr-1"></i> Türk Sihirbaz</span>
+                        <span class="bg-red-500/10 text-red-400 text-xs px-2.5 py-1 rounded-full font-medium">Türkiye</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Arda Güler</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Real Madrid | Mevki: Ofansif Orta Saha / Sağ Kanat</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Real Madrid'de sergilediği klas performansla dünya basınını büyüleyen Arda, Türkiye'nin 2026 Dünya Kupası'ndaki en büyük güvencesi. Milimetrik pasları, öldürücü şutları ve estetik oyun görüşüyle Ay-Yıldızlıların saha içi orkestra şefi konumunda.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Üstün Klas</span>
+                    <span>No: 10</span>
+                </div>
+            </div>
+
+            <div class="card player bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-amber-500 uppercase tracking-widest"><i class="fa-solid fa-rocket mr-1"></i> Dinamik Forvet</span>
+                        <span class="bg-red-500/10 text-red-400 text-xs px-2.5 py-1 rounded-full font-medium">Türkiye</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Kenan Yıldız</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Juventus | Mevki: Sol Kanat / İkinci Forvet</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Juventus'ta efsanevi 10 numaralı formayı terleten Kenan, hızı, patlayıcı dripling gücü ve güçlü fiziksel yapısıyla öne çıkıyor. Türkiye milli takımının hücum varyasyonlarında kanattan içeri kat ederek çektiği şutlarla rakiplerin korkulu rüyası.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-gauge-high mr-1"></i> Güç ve Hız</span>
+                    <span>No: 19</span>
+                </div>
+            </div>
+
+            <div class="card goalkeeper bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold text-teal-500 uppercase tracking-widest"><i class="fa-solid fa-hand-fist mr-1"></i> Türk Duvarı</span>
+                        <span class="bg-red-500/10 text-red-400 text-xs px-2.5 py-1 rounded-full font-medium">Türkiye</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Uğurcan Çakır</h3>
+                    <p class="text-slate-400 text-xs mb-4">Kulüp: Trabzonspor | Mevki: Kaleci</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Trabzonspor'un simge kaptanı ve Türkiye milli takımının kalesini koruyan deneyimli eldiven. Çizgideki akılalmaz refleksleri, karşı karşıya kaldığı pozisyonlardaki soğukkanlılığı ve kritik anlarda takımı oyunda tutan muhteşes kurtarışlarıyla 2026'da kilit rol oynayacak.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 mt-6 pt-4 flex justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-expand mr-1"></i> Esneklik</span>
+                    <span>No: 1</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-900 py-8 text-center text-sm text-slate-500">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2026 Dünya Kupası Oyuncu Rehberi. GitHub Pages üzerinde gururla barındırılmaktadır.</p>
+            <p class="mt-2 text-xs text-slate-600">Tasarımlar ve Kodlar modern futbol tutkunları için geliştirilmiştir.</p>
+        </div>
+    </footer>
+
+    <script>
+        function filterCategory(category) {
+            const cards = document.querySelectorAll('.card');
+            
+            // Tüm butonlardaki aktif sınıflarını temizle
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-slate-950', 'hover:bg-amber-400');
+                btn.classList.add('bg-slate-900', 'border-slate-800', 'text-slate-300', 'hover:bg-slate-800');
+            });
+
+            // Seçilen butona aktif sınıflarını ekle
+            const activeBtn = document.getElementById(`btn-${category}`);
+            activeBtn.classList.remove('bg-slate-900', 'border-slate-800', 'text-slate-300', 'hover:bg-slate-800');
+            activeBtn.classList.add('bg-amber-500', 'text-slate-950', 'hover:bg-amber-400');
+
+            // Kartları göster / gizle
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'flex';
+                } else if (card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
